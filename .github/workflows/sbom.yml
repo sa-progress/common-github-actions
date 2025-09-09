@@ -53,6 +53,11 @@ on:
       go-private-modules:
         required: false
         type: string
+      blackduck-scan-failure-severities:
+        description: 'BlackDuck scan failure severities (e.g., BLOCKER, CRITICAL, HIGH, MEDIUM, LOW)'
+        required: false
+        type: string
+        default: 'BLOCKER,CRITICAL'
 
 env:
   # Set the default SBOM filename prefix
@@ -186,7 +191,7 @@ jobs:
           ### ---------- SCANNING required fields ----------
           blackducksca_url: ${{ secrets.BLACKDUCK_SBOM_URL }}  # BLACKDUCK_URL, should be https://progresssoftware.app.blackduck.com/ 
           blackducksca_token: ${{ secrets.BLACKDUCK_SCA_TOKEN }}  # was BLACKDUCK_API_KEY
-          # blackducksca_scan_failure_severities: 'BLOCKER,CRITICAL'
+          blackducksca_scan_failure_severities: ${{ inputs.blackduck-scan-failure-severities }}
           detect_args: --detect.excluded.detector.types=PIP   # ignore python per https://documentation.blackduck.com/bundle/detect/page/packagemgrs/python.html
           
           ### ---------- SRM SCANNING: REQUIRED FIELDS ----------
